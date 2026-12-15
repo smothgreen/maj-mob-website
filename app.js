@@ -300,7 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
         contactForm.reset();
         
         // Show success status
-        formStatus.textContent = 'Thank you! Your message has been sent successfully. We will get back to you shortly.';
+        formStatus.textContent = 'Thank you! Your message has been sent successfully. I will get back to you shortly.';
         formStatus.classList.add('success');
         formStatus.style.display = 'block';
         
@@ -344,7 +344,7 @@ document.addEventListener('DOMContentLoaded', () => {
         freeTasteForm.reset();
         
         // Show success status
-        freeTasteStatus.textContent = 'Success! Your free spot is reserved for Wednesday, July 15 at 1:00 PM at Kiddywampus West End. We will email you confirmation details shortly!';
+        freeTasteStatus.textContent = 'Success! Your free spot is reserved for Wednesday, July 15 at 1:00 PM at Kiddywampus West End. I will email you confirmation details shortly!';
         freeTasteStatus.classList.add('success');
         freeTasteStatus.style.display = 'block';
         freeTasteStatus.style.backgroundColor = 'rgba(12, 69, 36, 0.08)';
