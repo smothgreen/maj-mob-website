@@ -3,7 +3,7 @@
  * Handlers for Navigation, Dynamic Schedule Filtering, Scroll Reveal, and Form Feedback
  */
 
-document.addEventListener('DOMContentLoaded', () => {
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; document.addEventListener('DOMContentLoaded', () => { if (!window.location.hash) window.scrollTo(0, 0);
   
   // ==========================================================================
   // Header Scroll Effect
@@ -397,7 +397,7 @@ document.addEventListener('DOMContentLoaded', () => {
       
       if (scheduleFilterControls) scheduleFilterControls.style.display = 'none';
       if (scheduleGrid) scheduleGrid.style.display = 'none';
-      if (calendarViewContainer) calendarViewContainer.style.display = 'block';
+      if (calendarViewContainer) { calendarViewContainer.style.display = 'block'; calendarViewContainer.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       renderCalendar();
     });
   }
