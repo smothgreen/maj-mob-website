@@ -397,7 +397,7 @@ if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; docume
       
       if (scheduleFilterControls) scheduleFilterControls.style.display = 'none';
       if (scheduleGrid) scheduleGrid.style.display = 'none';
-      if (calendarViewContainer) { calendarViewContainer.style.display = 'block'; calendarViewContainer.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      if (calendarViewContainer) { calendarViewContainer.style.display = 'block'; (document.querySelector('.schedule-toolbar') || calendarViewContainer).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       renderCalendar();
     });
   }
