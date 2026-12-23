@@ -405,7 +405,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================================
   // Calendar Engine & Dynamic Event Extractor
   // ==========================================================================
-  let currentCalDate = new Date(2026, 9, 1); // Default to October 2026
+  const todayForCalendar = new Date(); const currentMonthStart = new Date(todayForCalendar.getFullYear(), todayForCalendar.getMonth(), 1); let currentCalDate = new Date(currentMonthStart);
 
   const extractAllEvents = () => {
     const events = [];
@@ -419,7 +419,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const dateRows = card.querySelectorAll('[data-date]');
       dateRows.forEach(row => {
         const dateStr = row.getAttribute('data-date');
-        if (!dateStr || row.classList.contains('btn')) return;
+        const todayStr = todayForCalendar.getFullYear() + '-' + String(todayForCalendar.getMonth() + 1).padStart(2, '0') + '-' + String(todayForCalendar.getDate()).padStart(2, '0'); if (!dateStr || dateStr < todayStr || row.classList.contains('btn')) return;
 
         const titleEl = row.querySelector('.event-name');
         const timeEl = row.querySelector('.event-time');
@@ -530,7 +530,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (calPrevBtn && calNextBtn) {
     calPrevBtn.addEventListener('click', () => {
-      currentCalDate.setMonth(currentCalDate.getMonth() - 1);
+      if (currentCalDate > currentMonthStart) currentCalDate.setMonth(currentCalDate.getMonth() - 1);
       renderCalendar();
     });
 
